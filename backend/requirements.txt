@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg[binary]
+pgvector
+pydantic-settings
+python-multipart
+alembic
+httpx
+pytest
