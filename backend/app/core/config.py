@@ -20,9 +20,34 @@ class Settings(BaseSettings):
     MAX_UPLOAD_MB: int = 50
     ALLOWED_EXTENSIONS: list[str] = [".pdf", ".txt", ".md", ".csv", ".docx"]
 
-    # Used by the pgvector column on Chunk. Match your embedding model's output size.
-    EMBEDDING_DIM: int = 1536
+    # API keys
+    OPENAI_API_KEY: str | None = None
+    ANTHROPIC_API_KEY: str | None = None
 
+    # Embeddings. EMBEDDING_DIM must match the model's output size.
+    EMBEDDING_MODEL: str = "nomic-embed-text"
+    EMBEDDING_DIM: int = 768
+    OLLAMA_URL: str = "http://localhost:11434"
+
+    # Chunking (in characters; 2400 is roughly 600 tokens of English)
+    CHUNK_SIZE: int = 2400
+    CHUNK_OVERLAP: int = 300
+
+    # Retrieval and generation
+    TOP_K: int = 6
+    HISTORY_MESSAGES: int = 10
+    LLM_MODEL: str = "claude-opus-5-6"
+    LLM_EFFORT: str = "medium"
+
+        # OCR
+    TESSERACT_CMD: str = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    OCR_LANG: str = "eng"
+    OCR_DPI: int = 300
+    MIN_TEXT_CHARS: int = 50  # a page with less text than this is treated as scanned
+
+    # Search
+    CANDIDATES: int = 20
+    EMBED_BATCH_SIZE: int = 100
 
 @lru_cache
 def get_settings() -> Settings:

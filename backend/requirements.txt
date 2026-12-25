@@ -8,3 +8,10 @@ python-multipart
 alembic
 httpx
 pytest
+anthropic
+openai
+python-docx
+pypdfium2
+pytesseract
+pillow
+docling
